@@ -1,0 +1,280 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Novax Market</title>
+<meta name="claude:search" content="Boutique en ligne Novax Market avec catalogue, panier et commande, et un tableau de bord vendeur pour suivre les ventes, les commandes, les agents et les produits. Style marketplace.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;700&display=swap">
+<style>
+/* Layout: barre de marque, puis boutique en grille dense ou tableau de bord */
+:root{--bg:#f4f3f8;--card:#fff;--fg:#1b1530;--mut:#6b6580;--line:#e3e0ec;--brand:#4b23c9;--on:#fff;--hot:#e0245e;--sun:#ffd23f;--ok:#12825a;--tile:#efeafd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120f1c;--card:#1d192b;--fg:#f1eff8;--mut:#a9a3bd;--line:#332d47;--brand:#8b6cff;--on:#120f1c;--hot:#ff5c8a;--ok:#4fd6a2;--tile:#2a2342;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#120f1c;--card:#1d192b;--fg:#f1eff8;--mut:#a9a3bd;--line:#332d47;--brand:#8b6cff;--on:#120f1c;--hot:#ff5c8a;--ok:#4fd6a2;--tile:#2a2342;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{max-width:1180px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.logo{font-family:Sora,system-ui,sans-serif;margin:0}
+h2{font-size:18px}
+header{background:var(--brand);color:var(--on)}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px}
+.logo{font-size:22px;font-weight:800;margin-right:auto}.logo b{color:var(--sun)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:7px 12px}
+button.p{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header nav button{background:transparent;color:var(--on);border-color:transparent}
+header nav button[aria-current=page]{background:var(--card);color:var(--fg);font-weight:700}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;width:100%}
+header input{flex:1 1 220px;width:auto}
+main{padding-block:16px calc(90px + env(safe-area-inset-bottom,0px))}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+#tabs button{flex:1;max-width:200px;border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:4px}
+#tabs button[aria-current=page]{color:var(--brand);font-weight:700}
+#tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gate{max-width:440px;margin:40px auto;text-align:center}
+.old{white-space:nowrap}
+.usd{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.promo{background:var(--sun);color:#1b1530;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.promo h1{font-size:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.chips button{white-space:nowrap;border-radius:99px}
+.chips button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.prod,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0}
+.prod{overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:1;background:var(--tile);display:grid;place-items:center;font-size:62px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.prod div.i{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.price{color:var(--hot);font-weight:700;font-size:17px}.old{color:var(--mut);text-decoration:line-through;font-size:12px;font-weight:400}
+.off{background:var(--hot);color:#fff;border-radius:4px;padding:0 5px;font-size:11px;font-weight:700}
+.prod button{margin-top:auto}
+.panel{padding:14px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.stats .panel{margin:0}.stats strong{display:block;font:800 22px Sora,sans-serif}
+.mut{color:var(--mut)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:170px;margin-top:12px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;min-width:0;gap:4px}
+.bars i{display:block;width:100%;background:var(--brand);border-radius:4px 4px 0 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mut)}
+td select{min-width:130px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>.g{flex:1;min-width:0}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:14px;width:min(460px,calc(100% - 24px));padding:16px}
+dialog::backdrop{background:#0008}
+#toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:20;max-width:90%}
+.hero{background:linear-gradient(135deg,#2a1470,#5b2fe0);color:#fff;border-radius:18px;padding:18px;margin-bottom:12px}
+.hero .lock{display:inline-block;background:#ffd23f;color:#1b1530;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+.hero .big{font:800 34px/1.15 Sora,sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.kpi i{display:block;width:28px;height:6px;border-radius:9px;margin-bottom:10px;background:var(--c)}
+.kpi strong{display:block;font:800 22px Sora,sans-serif}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px;margin-bottom:12px}.cols .panel{margin:0}
+.meter{height:8px;background:var(--tile);border-radius:9px;overflow:hidden;margin:4px 0 10px}.meter b{display:block;height:100%;background:var(--c,var(--brand))}
+.orders{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px;margin-top:10px}
+.order{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
+.pill{border:2px solid var(--c);border-radius:99px;padding:1px 10px;font-size:12px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--brand);color:var(--on);display:grid;place-items:center;font-weight:700}
+</style>
+<header><div class="wrap">
+<div class="logo">Novax <b>Market</b></div>
+<input id="q" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit">
+</div></header>
+<main class="wrap"><div id="view"><p class="mut">Vérification de votre compte…</p></div></main>
+<nav id="tabs" aria-label="Menu principal" hidden></nav>
+<div id="toast" role="status" hidden></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAY=['NatCash','MonCash','Meru'];let pay={},payWith='NatCash',rate=130.86,me='',profile={},mine=[],sub='dash';const draft={};
+const gdes=n=>Math.round(+n||0).toLocaleString('fr-FR')+' HTG';
+const usd=(n,r)=>((+n||0)/(r||rate)).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' $ US';
+const money=(n,r)=>`${usd(n,r)}<span class="usd">${gdes(n)}</span>`;
+const STAT=['Nouvelle','Confirmée','En livraison','Livrée','Annulée'];
+const data={products:[],orders:[],agents:[],withdrawals:[]};
+let db=null,user=null,assets=null,admin=false,page='home',cat='Tout',cart={},loaded=false;
+try{cart=JSON.parse(localStorage.getItem('novax-cart'))||{}}catch(e){}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,3500)}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+async function save(col,id,obj){
+  try{
+    if(db&&col==='orders'){
+      const {owner,...o}=obj,list=data.orders.filter(x=>x.owner===owner&&x.id!==id).map(({owner,...x})=>x);
+      await db.doc('orders/'+owner).set({list:[...list,{...o,id}]});
+    }else if(db) await db.doc(col+'/'+id).set(obj);
+    else{const a=data[col],i=a.findIndex(x=>x.id===id),r={...obj,id};i<0?a.push(r):a[i]=r;render()}
+    return true;
+  }catch(e){toast("Enregistrement impossible. Vérifiez votre accès puis réessayez.");return false}
+}
+async function remove(col,id){
+  try{if(db) await db.doc(col+'/'+id).delete();else{data[col]=data[col].filter(x=>x.id!==id);render()}}
+  catch(e){toast("Suppression impossible.")}
+}
+const patch=(col,id,p)=>{const {id:_,...o}=data[col].find(x=>x.id===id);return save(col,id,{...o,...p})};
+const pic=p=>p.image?`<img src="/_blob/${esc(p.image)}" alt="${esc(p.name)}">`:esc(p.icon||'📦');
+function shop(){
+  const q=$('#q').value.trim().toLowerCase();
+  const cats=['Tout',...new Set(data.products.map(p=>p.category))];
+  const list=data.products.filter(p=>(cat==='Tout'||p.category===cat)&&String(p.name).toLowerCase().includes(q));
+  return `<div class="promo"><h1>Les bonnes affaires du jour</h1><span>Commandez en ligne. Un agent vous contacte pour confirmer.</span></div>
+  <div class="chips">${cats.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')}</div>
+  <div class="grid">${list.map(p=>`<article class="prod"><div class="pic">${pic(p)}</div><div class="i"><span>${esc(p.name)}</span>
+  <span class="price">${usd(p.price)} ${p.old>p.price?`<span class="old">${usd(p.old)}</span> <span class="off">-${Math.round((1-p.price/p.old)*100)}%</span>`:''}<span class="usd">${gdes(p.price)}</span></span>
+  <button class="p" data-add="${esc(p.id)}">Ajouter au panier</button></div></article>`).join('')}</div>
+  ${list.length?'':`<p class="mut">${loaded?'Aucun produit trouvé.':'Chargement des produits…'}</p>`}`;
+}
+const byDate=()=>[...data.orders].sort((a,b)=>b.createdAt-a.createdAt);
+const agentOpts=sel=>`<option value="">Non attribuée</option>`+data.agents.map(a=>`<option value="${esc(a.id)}" ${a.id===sel?'selected':''}>${esc(a.name)}</option>`).join('');
+const COL={'Nouvelle':'#e0245e','Confirmée':'#d98a00','En livraison':'#2f7de1','Livrée':'#14976a','Annulée':'#8a8598'};
+function table(list){
+  if(!list.length) return '<p class="mut">Aucune commande. Les commandes passées dans la boutique apparaissent ici.</p>';
+  return `<div class="orders">${list.map(o=>`<article class="order">
+  <div class="row"><span class="g"><b>${esc(o.ref)}</b><br><span class="mut">${esc(new Date(o.createdAt).toLocaleString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))}</span></span><span class="pill" style="--c:${COL[o.status]||'#8a8598'}">${esc(o.status)}</span></div>
+  <div><b>${esc(o.client)}</b> <span class="mut">${esc(o.phone)}<br>${esc(o.address)}</span></div>
+  <div>${(o.items||[]).map(i=>`${esc(i.qty)} × ${esc(i.name)}`).join('<br>')}</div>
+  <div class="row"><span class="g mut">${esc(o.payment)}</span><span class="price">${money(o.total,o.rate)}</span></div>
+  <div class="two"><select id="s-${esc(o.id)}" data-status="${esc(o.id)}" aria-label="Statut">${STAT.map(x=>`<option ${x===o.status?'selected':''}>${x}</option>`).join('')}</select>
+  <select id="a-${esc(o.id)}" data-agent="${esc(o.id)}" aria-label="Agent">${agentOpts(o.agentId)}</select></div></article>`).join('')}</div>`;
+}
+function dash(){
+  const live=data.orders.filter(o=>o.status!=='Annulée'),sum=a=>a.reduce((s,o)=>s+(+o.total||0),0);
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6+i);const e=new Date(d);e.setDate(e.getDate()+1);return{d,v:sum(live.filter(o=>o.createdAt>=+d&&o.createdAt<+e))}});
+  const max=Math.max(1,...days.map(x=>x.v)),top={};
+  live.forEach(o=>(o.items||[]).forEach(i=>top[i.name]=(top[i.name]||0)+(+i.qty)));
+  const delivered=sum(live.filter(o=>o.status==='Livrée')),open=sum(live.filter(o=>o.status!=='Livrée'));
+  const today=days[6].v,news=data.orders.filter(o=>o.status==='Nouvelle').length;
+  const kpi=(c,l,v)=>`<div class="kpi" style="--c:${c}"><i></i><span class="mut">${l}</span><strong>${v}</strong></div>`;
+  const meter=(l,v,m,c)=>`<div class="row"><span class="g">${l}</span><b>${v}</b></div><div class="meter" style="--c:${c}"><b style="width:${m?v/m*100:0}%"></b></div>`;
+  const best=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  return `<div class="hero"><span class="lock">🔒 Visible par vous seul</span><p style="margin:12px 0 0">Ventes livrées</p><div class="big">${usd(delivered)}</div><div>${gdes(delivered)}</div></div>
+  <div class="kpis">${kpi('#2f7de1','Commandes du jour',money(today))}${kpi('#d98a00','Montant en cours',money(open))}${kpi('#e0245e','Nouvelles à traiter',news)}${kpi('#14976a','Commandes au total',live.length)}</div>
+  <div class="cols"><div class="panel"><h2>7 derniers jours</h2><span class="mut">Commandes en HTG, hors annulées</span><div class="bars">${days.map(x=>`<div title="${gdes(x.v)} / ${usd(x.v)}"><span>${x.v?Math.round(x.v).toLocaleString('fr-FR'):''}</span><i style="height:${x.v/max*75}%"></i><span class="mut">${x.d.toLocaleDateString('fr-FR',{weekday:'short'})}</span></div>`).join('')}</div></div>
+  <div class="panel"><h2 style="margin-bottom:10px">Suivi des commandes</h2>${STAT.map(x=>meter(x,data.orders.filter(o=>o.status===x).length,data.orders.length,COL[x])).join('')}</div>
+  <div class="panel"><h2 style="margin-bottom:10px">Meilleurs produits</h2>${best.map(([n,q])=>meter(esc(n),q,best[0][1],'var(--brand)')).join('')||'<p class="mut">Pas encore de ventes.</p>'}</div></div>
+  <div class="panel"><h2>Dernières commandes</h2>${table(byDate().slice(0,6))}</div>
+  ${[...data.orders,...data.agents].some(x=>x.demo)?'<div class="panel row"><span class="g">Ce tableau contient des commandes et des agents fictifs, pour la démonstration.</span><button data-clear>Supprimer les exemples</button></div>':''}`;
+}
+const orders=()=>`<div class="panel"><div class="row"><h2 class="g">Toutes les commandes</h2><button data-auto>Répartir les commandes entre les agents</button></div>${table(byDate())}</div>`;
+function agents(){
+  return `<div class="panel"><h2>Ajouter un agent de commande</h2><form id="fAgent" class="form"><input id="an" name="n" placeholder="Nom" required><input id="ap" name="p" placeholder="Téléphone" required><input id="az" name="z" placeholder="Zone de livraison"><button class="p">Ajouter l'agent</button></form></div>
+  <div class="stats">${data.agents.map(a=>{const m=data.orders.filter(o=>o.agentId===a.id);return `<div class="panel"><div class="row"><span class="av">${esc(String(a.name).slice(0,1).toUpperCase())}</span><h3 class="g">${esc(a.name)}</h3></div><p class="mut">${esc(a.phone)}<br>${esc(a.zone)}</p><p>${m.filter(o=>!['Livrée','Annulée'].includes(o.status)).length} en cours, ${m.filter(o=>o.status==='Livrée').length} livrée(s)</p><button data-del="agents:${esc(a.id)}">Retirer</button></div>`}).join('')}</div>`;
+}
+function products(){
+  return `<div class="panel"><h2>Ajouter un produit</h2><form id="fProd" class="form"><input id="pn" name="n" placeholder="Nom du produit" required><input id="pc" name="c" placeholder="Catégorie" required><input id="pp" name="p" type="number" min="0.01" step="0.01" placeholder="Prix" required><select id="pu" name="u" aria-label="Devise du prix"><option value="HTG">Prix en gourdes</option><option value="USD">Prix en dollars US</option></select><input id="po" name="o" type="number" min="0" step="0.01" placeholder="Ancien prix (facultatif)">${assets?'<input id="pf" name="f" type="file" accept="image/*" aria-label="Photo du produit">':''}<button class="p">Ajouter le produit</button></form></div>
+  <div class="panel scroll"><table><tr><th>Produit</th><th>Catégorie</th><th>Prix</th><th></th></tr>${data.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${money(p.price)}</td><td><button data-del="products:${esc(p.id)}">Retirer</button></td></tr>`).join('')}</table></div>`;
+}
+function withdraw(){
+  const got=data.orders.filter(o=>String(o.payment).startsWith('NatCash')&&!['Nouvelle','Annulée'].includes(o.status)).reduce((a,o)=>a+(+o.total||0),0);
+  const out=data.withdrawals.reduce((a,w)=>a+(+w.amount||0),0),left=got-out;
+  return `<div class="hero"><span class="lock">🔒 Visible par vous seul</span><p style="margin:12px 0 0">NatCash à retirer, selon vos commandes</p><div class="big">${gdes(left)}</div><div>${usd(left)}</div></div>
+  <div class="kpis"><div class="kpi" style="--c:#14976a"><i></i><span class="mut">Reçu par NatCash</span><strong>${gdes(got)}</strong></div><div class="kpi" style="--c:#2f7de1"><i></i><span class="mut">Déjà retiré</span><strong>${gdes(out)}</strong></div></div>
+  <div class="panel"><h2>Retirer par NatCash</h2><p>1. Faites le retrait avec votre service NatCash ou chez un agent NatCash.<br>2. Notez-le ici pour garder vos comptes à jour.</p><p class="mut">Ce formulaire ne transfère pas d'argent. N'écrivez jamais votre code PIN.</p><form id="fOut" class="form">${field('wa','a','Montant retiré (HTG)','','type="number" min="1" step="1" required')}${field('wn','n','Note ou numéro de transaction','','maxlength="80"')}<button class="p">Noter le retrait</button></form></div>
+  <div class="panel"><h2>Historique des retraits</h2>${[...data.withdrawals].sort((a,b)=>b.createdAt-a.createdAt).map(w=>`<div class="row" style="margin-top:10px"><span class="g"><b>${gdes(w.amount)}</b><br><span class="mut">${esc(new Date(w.createdAt).toLocaleDateString('fr-FR'))} ${esc(w.note)}</span></span><button data-del="withdrawals:${esc(w.id)}">Retirer la ligne</button></div>`).join('')||'<p class="mut">Aucun retrait noté.</p>'}</div>
+  <p class="mut">Une commande NatCash compte comme reçue dès que vous la passez à « Confirmée ». Faites-le seulement après avoir vu l'argent sur votre compte.</p>`;
+}
+const SUBS={dash:['Résumé',dash],orders:['Commandes',orders],agents:['Agents',agents],products:['Produits',products],withdraw:['Retraits',withdraw]};
+function cartLines(){return Object.entries(cart).map(([id,qty])=>{const p=data.products.find(x=>x.id===id);return p&&{id,qty,name:p.name,price:p.price}}).filter(Boolean)}
+function setCart(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<1)delete cart[id];try{localStorage.setItem('novax-cart',JSON.stringify(cart))}catch(e){}render()}
+const field=(id,n,ph,val,extra='')=>`<input id="${id}" name="${n}" placeholder="${ph}" aria-label="${ph}" value="${esc(val)}" ${extra}>`;
+function cartPage(){
+  const L=cartLines(),total=L.reduce((s,l)=>s+l.qty*l.price,0);
+  if(!L.length) return '<div class="panel"><h2>Votre panier</h2><p class="mut">Le panier est vide. Ajoutez des produits depuis l\'accueil.</p></div>';
+  return `<div class="panel"><h2>Votre panier</h2>${L.map(l=>`<div class="row" style="margin-top:10px"><span class="g">${esc(l.name)}<br>${usd(l.price)} <span class="mut">(${gdes(l.price)})</span></span><button data-q="${esc(l.id)}:-1" aria-label="Retirer un">−</button><b>${l.qty}</b><button data-q="${esc(l.id)}:1" aria-label="Ajouter un">+</button></div>`).join('')}</div>
+  <div class="panel"><div class="price">Total : ${money(total)}</div><form id="fOrder" class="form">${field('cn','n','Votre nom',profile.name,'required maxlength="80"')}${field('ct','t','Téléphone',profile.phone,'type="tel" required maxlength="30"')}${field('ca','a','Adresse de livraison',profile.address,'required maxlength="160"')}<select id="cp" name="p" aria-label="Moyen de paiement">${PAY.map(m=>`<option ${m===payWith?'selected':''}>${m}</option>`).join('')}</select>${field('cr','x','Numéro de transaction (si déjà payé)','','maxlength="60"')}<p style="margin:0;grid-column:1/-1">${pay[payWith]?`Envoyez ${payWith==='Meru'?usd(total):gdes(total)} par ${payWith} au <b>${esc(pay[payWith])}</b>.`:`Un agent vous donnera les informations ${payWith} pour payer.`}</p><button class="p">Passer la commande</button></form></div>`;
+}
+function settings(){
+  const own=[...mine].sort((a,b)=>b.createdAt-a.createdAt);
+  return `<div class="panel"><h2>Mon profil</h2><p class="mut">Vous êtes connecté avec votre compte. Ces informations remplissent vos commandes.</p><form id="fProfile" class="form">${field('sn','n','Nom',profile.name,'maxlength="80"')}${field('st','t','Téléphone',profile.phone,'type="tel" maxlength="30"')}${field('sa','a','Adresse de livraison',profile.address,'maxlength="160"')}<button class="p">Enregistrer mon profil</button></form></div>
+  <div class="panel"><h2>Mes commandes</h2>${own.map(o=>`<div class="row" style="margin-top:10px"><span class="g"><b>${esc(o.ref)}</b><br><span class="mut">${(o.items||[]).map(i=>`${esc(i.qty)} × ${esc(i.name)}`).join(', ')}</span></span><span>${money(o.total,o.rate)}</span><b>${esc(o.status)}</b></div>`).join('')||'<p class="mut">Vous n\'avez pas encore de commande.</p>'}</div>
+  ${admin?`<div class="panel"><h2>Taux de change</h2><p class="mut">1 $ US = ${esc(rate)} HTG. Les prix en dollars suivent ce taux.</p><form id="fRate" class="form">${field('rt','r','Gourdes pour 1 $ US',rate,'type="number" min="1" step="0.01" required')}<button class="p">Mettre à jour le taux</button></form></div><div class="panel"><h2>Mes comptes de paiement</h2><p class="mut">Vos clients voient le compte du moyen de paiement qu'ils choisissent.</p><form id="fPay" class="form">${PAY.map((m,i)=>field('pm'+i,m,m==='Meru'?'Compte Meru':'Numéro '+m,pay[m],'maxlength="80"')).join('')}<button class="p">Enregistrer les comptes</button></form></div>`:''}`;
+}
+const dashboard=()=>`<div class="chips">${Object.entries(SUBS).map(([k,v])=>`<button data-sub="${k}" aria-pressed="${k===sub}">${v[0]}</button>`).join('')}</div>${SUBS[sub][1]()}`;
+const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const PAGES={home:['Accueil',shop,'M3 11l9-8 9 8M5 10v10h14V10'],cart:['Panier',cartPage,'M3 4h2l3 11h10l3-8H6M9 20h.01M17 20h.01'],settings:['Paramètres',settings,'M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4'],admin:['Tableau de bord',dashboard,'M5 20V10M12 20V4M19 20v-7']};
+function render(){
+  if(!me) return;
+  if(!admin&&page==='admin') page='home';
+  const n=cartLines().reduce((s,l)=>s+l.qty,0),t=$('#tabs');
+  t.hidden=false;
+  t.innerHTML=Object.entries(PAGES).filter(([k])=>k!=='admin'||admin).map(([k,v])=>`<button data-page="${k}" ${k===page?'aria-current="page"':''}>${icon(v[2])}<span>${v[0]}${k==='cart'&&n?` (${n})`:''}</span></button>`).join('');
+  $('#q').hidden=page!=='home';
+  const v=$('#view'),key=page+sub,f=document.activeElement;
+  // ne pas effacer un formulaire en cours de saisie
+  if(!(v.contains(f)&&f.tagName==='INPUT'&&v.dataset.page===key)){
+    v.innerHTML=PAGES[page][1]();v.dataset.page=key;
+    for(const [id,val] of Object.entries(draft)){const el=document.getElementById(id);if(el)el.value=val}
+  }
+}
+document.addEventListener('input',e=>{const t=e.target;if(t.closest('form')&&t.id&&t.type!=='file')draft[t.id]=t.value});
+const clearDraft=f=>f.querySelectorAll('[id]').forEach(el=>delete draft[el.id]);
+$('#q').oninput=()=>{page='home';render()};
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+  if(x.page){page=x.page;render();scrollTo(0,0)}
+  else if(x.sub){sub=x.sub;render()}
+  else if(x.cat!==undefined){cat=x.cat;render()}
+  else if(x.add){setCart(x.add,1);toast('Ajouté au panier')}
+  else if(x.q){const [id,n]=x.q.split(':');setCart(id,+n)}
+  else if(x.del){if(!x.sure){b.dataset.sure=1;b.textContent='Confirmer le retrait';return}const [c,id]=x.del.split(':');remove(c,id)}
+  else if('clear' in x){if(!x.sure){b.dataset.sure=1;b.textContent='Confirmer la suppression';return}if(db){await remove('orders','exemple')}else data.orders=data.orders.filter(r=>!r.demo);for(const r of data.agents.filter(r=>r.demo))await remove('agents',r.id);render()}
+  else if('auto' in x){
+    if(!data.agents.length)return toast("Ajoutez d'abord un agent.");
+    const load=Object.fromEntries(data.agents.map(a=>[a.id,data.orders.filter(o=>o.agentId===a.id&&!['Livrée','Annulée'].includes(o.status)).length]));
+    const todo=data.orders.filter(o=>!o.agentId&&!['Livrée','Annulée'].includes(o.status));
+    for(const o of todo){const id=Object.keys(load).sort((a,b)=>load[a]-load[b])[0];load[id]++;await patch('orders',o.id,{agentId:id})}
+    toast(todo.length?`${todo.length} commande(s) attribuée(s)`:'Aucune commande à attribuer');
+  }
+});
+document.addEventListener('change',e=>{const x=e.target.dataset;
+  if(e.target.id==='cp'){payWith=e.target.value;render()}
+  if(x.status){e.target.blur();patch('orders',x.status,{status:e.target.value})}
+  if(x.agent){e.target.blur();patch('orders',x.agent,{agentId:e.target.value})}
+});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),btn=f.querySelector('button');btn.disabled=true;
+  if(f.id==='fOrder'){
+    const items=cartLines(),ref='NX-'+newId().slice(-6).toUpperCase();
+    let ok=false;
+    try{const order={id:newId(),ref,createdAt:Date.now(),rate,client:v.n,phone:v.t,address:v.a,payment:v.p+(v.x?' · transaction '+v.x:''),items,total:items.reduce((s,l)=>s+l.qty*l.price,0),status:'Nouvelle',agentId:''};
+    if(!items.length){}
+    else if(db){const doc=db.doc('orders/'+me),s=await doc.get();await doc.set({list:[...(s.exists?s.data().list:[]),order]});ok=true}
+    }catch(_){toast("Commande non envoyée. Vérifiez que vous êtes connecté puis réessayez.")}
+    if(ok){cart={};try{localStorage.removeItem('novax-cart')}catch(_){}clearDraft(f);page='settings';document.activeElement.blur();render();toast(`Commande ${ref} envoyée`)}
+  }else if(f.id==='fProfile'){
+    try{await db.doc('data/users/'+me+'/profil').set({name:v.n,phone:v.t,address:v.a});profile={name:v.n,phone:v.t,address:v.a};clearDraft(f);toast('Profil enregistré')}catch(_){toast("Profil non enregistré. Réessayez.")}
+  }else if(f.id==='fRate'){
+    try{await db.doc('settings/shop').set({rate:+v.r,pay});clearDraft(f);document.activeElement.blur();toast('Taux mis à jour')}catch(_){toast("Taux non enregistré. Réessayez.")}
+  }else if(f.id==='fPay'){
+    try{await db.doc('settings/shop').set({rate,pay:v});pay=v;clearDraft(f);document.activeElement.blur();render();toast('Comptes enregistrés')}catch(_){toast("Comptes non enregistrés. Réessayez.")}
+  }else if(f.id==='fOut'){
+    if(await save('withdrawals',newId(),{amount:+v.a,note:v.n,createdAt:Date.now()})){clearDraft(f);f.reset();document.activeElement.blur();render();toast('Retrait noté')}
+  }else if(f.id==='fAgent'){
+    if(await save('agents',newId(),{name:v.n,phone:v.p,zone:v.z})){clearDraft(f);f.reset();document.activeElement.blur();render()}
+  }else if(f.id==='fProd'){
+    let image='';
+    try{if(v.f&&v.f.size)image=(await assets.upload(v.f)).id}catch(_){toast("La photo n'a pas pu être envoyée.");btn.disabled=false;return}
+    if(await save('products',newId(),{name:v.n,category:v.c,price:Math.round(v.p*(v.u==='USD'?rate:1)),old:Math.round((+v.o||0)*(v.u==='USD'?rate:1)),icon:'📦',image})){clearDraft(f);f.reset();document.activeElement.blur();render();toast('Produit ajouté')}
+  }
+  btn.disabled=false;
+});
+function gate(){$('#q').hidden=true;$('#view').innerHTML='<div class="panel gate"><h2>Connectez-vous pour continuer</h2><p>Novax Market est réservé aux clients connectés. Ouvrez cette page avec le lien reçu, puis connectez-vous à votre compte Claude.</p></div>'}
+(async()=>{
+  const c=window.claude;
+  const [d,u,a]=c?.use?await Promise.all([c.use('db'),c.use('user'),c.use('assets')]):[];
+  db=d;user=u;assets=a;
+  me=db&&user?await user.id():'';
+  if(!me) return gate();
+  admin=!!(await user.isOwner());
+  const fail=()=>toast('Chargement impossible. Rechargez la page.');
+  db.doc('settings/shop').onSnapshot(s=>{const r=s.exists&&+s.data().rate;if(r>0)rate=r;pay=(s.exists&&s.data().pay)||{};render()},fail);
+  db.doc('data/users/'+me+'/profil').onSnapshot(s=>{profile=s.exists?s.data():{};render()},fail);
+  db.doc('orders/'+me).onSnapshot(s=>{mine=s.exists?s.data().list||[]:[];render()},fail);
+  for(const col of admin?['products','orders','agents','withdrawals']:['products'])
+    db.collection(col).onSnapshot(s=>{data[col]=col==='orders'?s.docs.flatMap(x=>(x.data().list||[]).map(o=>({...o,owner:x.id}))):s.docs.map(x=>({...x.data(),id:x.id}));if(col==='products')loaded=true;render()},fail);
+  render();
+})();
+</script>
+
+</body></html>
